@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Para mi amor 💖</title>
+  <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#1b0f1f;
+      --card: rgba(255,255,255,.08);
+      --card2: rgba(255,255,255,.12);
+      --text:#f7f7fb;
+      --muted: rgba(247,247,251,.75);
+      --accent:#ff4d8d;
+      --accent2:#7c4dff;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      color:var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(900px 600px at 10% 10%, rgba(255,77,141,.25), transparent 60%),
+        radial-gradient(900px 600px at 90% 30%, rgba(124,77,255,.22), transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    .wrap{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 48px 18px 80px;
+      display:grid;
+      gap:18px;
+      align-items:center;
+    }
+
+    .hero{
+      position:relative;
+      padding: 22px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, var(--card), transparent);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(10px);
+      overflow:hidden;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      background: rgba(255,77,141,.14);
+      border: 1px solid rgba(255,77,141,.28);
+      color: var(--text);
+      font-weight:600;
+      letter-spacing:.2px;
+    }
+
+    h1{
+      margin: 14px 0 6px;
+      font-size: clamp(34px, 6vw, 62px);
+      line-height:1.05;
+    }
+
+    .sub{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: clamp(15px, 2.2vw, 18px);
+      line-height:1.6;
+      max-width: 62ch;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+    }
+
+    @media (max-width: 840px){
+      .grid{grid-template-columns:1fr}
+    }
+
+    .card{
+      border-radius: 22px;
+      background: linear-gradient(180deg, var(--card2), rgba(255,255,255,.06));
+      border: 1px solid rgba(255,255,255,.14);
+      padding:18px;
+      backdrop-filter: blur(10px);
+    }
+
+    .card h2{
+      margin:0 0 10px;
+      font-size: 18px;
+      letter-spacing:.3px;
+    }
+
+    .msg{
+      font-size: 16px;
+      line-height: 1.75;
+      color: rgba(247,247,251,.92);
+      margin:0;
+      white-space: pre-wrap;
+    }
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top: 14px;
+    }
+
+    button{
+      cursor:pointer;
+      border:none;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight:700;
+      color: var(--text);
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.18);
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+
+    button:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.14);
+      border-color: rgba(255,255,255,.25);
+    }
+
+    .primary{
+      background: linear-gradient(135deg, rgba(255,77,141,.9), rgba(124,77,255,.9));
+      border-color: rgba(255,255,255,.22);
+    }
+
+    .primary:hover{
+      background: linear-gradient(135deg, rgba(255,77,141,1), rgba(124,77,255,1));
+    }
+
+    .mini{
+      display:grid;
+      gap:10px;
+    }
+
+    .pill{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding:12px;
+      border-radius: 18px;
+      background: rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      margin-top:6px;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--accent));
+      box-shadow: 0 0 18px rgba(255,77,141,.55);
+      flex:0 0 auto;
+    }
+
+    .pill p{margin:0;color:rgba(247,247,251,.85);line-height:1.55}
+
+    .footer{
+      text-align:center;
+      color: rgba(247,247,251,.55);
+      font-size: 13px;
+      margin-top: 14px;
+    }
+
+    /* Corazones flotando */
+    .heart{
+      position: fixed;
+      bottom: -20px;
+      font-size: 18px;
+      pointer-events:none;
+      animation: floatUp linear forwards;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,.25));
+      opacity: .9;
+      z-index: 9999;
+    }
+
+    @keyframes floatUp{
+      from{ transform: translateY(0) translateX(0) scale(.9); opacity:.0}
+      10%{opacity:.9}
+      to{ transform: translateY(-110vh) translateX(var(--drift)) scale(1.25); opacity:0}
+    }
+
+    /* Confeti simple */
+    .confetti{
+      position: fixed;
+      top:-10px;
+      width:8px;height:14px;
+      border-radius: 2px;
+      pointer-events:none;
+      animation: fall linear forwards;
+      z-index: 9998;
+      opacity:.95;
+    }
+
+    @keyframes fall{
+      to{ transform: translateY(110vh) rotate(720deg); opacity:0.85}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <span class="badge">Para ti, mi amor</span>
+      <h1>Feliz día, <span id="name">GIRASOLITO</span></h1>
+      <p class="sub">
+        Esta página es un pedacito de lo mucho que significas para mí.
+        Gracias por ser mi lugar favorito, incluso a la distancia.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Mi mensaje para ti</h2>
+          <p class="msg" id="message">
+Te amo muchísimo.
+Eres lo mejor que me ha pasado y me haces sentir en casa.
+Gracias por tu paciencia, tu cariño y por estar conmigo.
+
+Hoy solo quiero recordarte algo:
+eres increíble, preciosa, y te mereces todo lo bonito del mundo.
+          </p>
+
+          <div class="actions">
+            <button class="primary" id="btnSurprise">Haz clic para una sorpresa</button>
+            <button id="btnHearts">Lluvia de corazones</button>
+            <button id="btnCopy">Copiar mensaje 📋</button>
+          </div>
+        </div>
+
+        <div class="card mini">
+          <h2>3 razones (de mil)</h2>
+          <div class="pill"><span class="dot"></span><p>Me encanta cómo me haces sonreír incluso en días pesados.</p></div>
+          <div class="pill"><span class="dot"></span><p>Tu forma de ser: empatica, sincera y linda.</p></div>
+          <div class="pill"><span class="dot"></span><p>Porque contigo, todo se siente más bonito.</p></div>
+
+          <div class="footer">
+            Hecha con amor, solo para ti.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ✅ Personaliza aquí rápido:
+    const NOMBRE = "GIRASOLITO";
+    const MENSAJE = `Te amo muchísimo.
+Eres lo mejor que me ha pasado y me haces sentir en casa.
+Gracias por tu paciencia, tu cariño y por estar conmigo.
+
+Hoy solo quiero recordarte algo:
+eres increíble, preciosa, y te mereces todo lo bonito del mundo.`;
+
+    document.getElementById("name").textContent = NOMBRE;
+    document.getElementById("message").textContent = MENSAJE;
+
+    const rand = (min, max) => Math.random() * (max - min) + min;
+
+    function spawnHeart(burst=false){
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.textContent = ["💖","💗","💘","💝","💓","💕"][Math.floor(rand(0,6))];
+      h.style.left = rand(0, 100) + "vw";
+      h.style.animationDuration = rand(3.5, 6.5) + "s";
+      h.style.setProperty("--drift", rand(-30, 30) + "vw");
+      h.style.fontSize = rand(16, 28) + "px";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 7000);
+
+      if(burst){
+        for(let i=0;i<3;i++){
+          setTimeout(() => spawnHeart(false), i*80);
+        }
+      }
+    }
+
+    function confettiBurst(){
+      const colors = ["#ff4d8d","#7c4dff","#ffd166","#06d6a0","#4cc9f0","#ffffff"];
+      for(let i=0;i<120;i++){
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = rand(0, 100) + "vw";
+        c.style.background = colors[Math.floor(rand(0, colors.length))];
+        c.style.animationDuration = rand(2.5, 5.0) + "s";
+        c.style.transform = `translateY(0) rotate(${rand(0,360)}deg)`;
+        c.style.opacity = rand(0.75, 1);
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 5500);
+      }
+    }
+
+    // Botones
+    document.getElementById("btnHearts").addEventListener("click", () => {
+      for(let i=0;i<18;i++) setTimeout(() => spawnHeart(true), i*60);
+    });
+
+    document.getElementById("btnSurprise").addEventListener("click", () => {
+      confettiBurst();
+      for(let i=0;i<30;i++) setTimeout(() => spawnHeart(true), i*55);
+      alert("💌 Te amo, " + NOMBRE + " 💖");
+    });
+
+    document.getElementById("btnCopy").addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText(MENSAJE);
+        alert("Mensaje copiado ✨");
+      }catch(e){
+        // Fallback sencillo
+        const ta = document.createElement("textarea");
+        ta.value = MENSAJE;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        alert("Mensaje copiado ✨");
+      }
+    });
+
+    // Detalle: corazoncito ocasional
+    setInterval(() => {
+      if (Math.random() < 0.35) spawnHeart(false);
+    }, 900);
+  </script>
+</body>
+</html>
